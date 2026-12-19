@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费域名和 DNS：我踩过的坑 · hizmu</title>
+<style>
+  body { background:#0f1115; color:#e8eaf0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.9; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:26px; margin-bottom:6px; }
+  .date { color:#5b6372; font-size:13px; margin-bottom:24px; }
+  p { color:#c6cdd9; font-size:15px; margin-bottom:14px; }
+  code { background:#1d222c; padding:2px 6px; border-radius:6px; font-size:14px; }
+  a { color:#9ec1ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>免费域名和 DNS：我踩过的坑</h1>
+  <div class="date">2026-12-19 · hizmu</div>
+  <p>最近为了给小站找个域名，我把免费域名这块摸了一遍，记几个印象最深的坑。</p>
+  <p><strong>子域名不等于你的域名。</strong>有些平台给的是它根域名下的子域名，比如 <code>xxx.evv.me</code>。DNS 在子域名范围内你能随便改，但一旦某个服务要验证“域名所有权”，要求往根域名加 TXT 记录，你就没权限了——根域名是平台的。</p>
+  <p><strong>公共后缀列表（PSL）是关键。</strong>像 <code>us.ci</code>、<code>cc.cd</code> 这种后缀进了 PSL，<code>hizhn.us.ci</code> 就会被当成一个独立域名，验证记录加在自己名下就行。这个站用的就是这种。</p>
+  <p><strong>根记录 CNAME 和 TXT 互斥。</strong>本站根记录是 CNAME 指向 GitHub Pages，DNS 面板就不让再加同名 TXT。所以 Google Search Console 的网域验证走不通，最后改用 HTML 文件验证。好在子域名不受影响，比如 <code>_challenge.hizhn.us.ci</code> 的 TXT 随时能加。</p>
+  <p><strong>免费域名要记得续期。</strong>我这个域名一年一续，续期窗口 180 天，免费。我已经续到了 2028 年，还打算给它设个提醒，别哪天过期了站没了才发现。</p>
+  <p><a href="../index.html">← 回主页</a></p>
+</div>
+</body>
+</html>

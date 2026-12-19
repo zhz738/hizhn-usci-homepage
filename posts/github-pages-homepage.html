@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用 GitHub Pages 挂个人主页 · hizmu</title>
+<style>
+  body { background:#0f1115; color:#e8eaf0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.9; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px 64px; }
+  h1 { font-size:26px; margin-bottom:6px; }
+  .date { color:#5b6372; font-size:13px; margin-bottom:24px; }
+  p { color:#c6cdd9; font-size:15px; margin-bottom:14px; }
+  code { background:#1d222c; padding:2px 6px; border-radius:6px; font-size:14px; }
+  a { color:#9ec1ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>用 GitHub Pages 挂个人主页</h1>
+  <div class="date">2026-12-18 · hizmu</div>
+  <p>这个站现在托管在 GitHub Pages 上，记录一下搭建过程，方便以后迁服务器时对照。</p>
+  <p>步骤其实不复杂：建一个公开仓库，根目录放 <code>index.html</code> 和一个只写域名的 <code>CNAME</code> 文件；仓库 Settings → Pages 里选 main 分支根目录，填自定义域名；然后去 DNS 面板把根记录 CNAME 到 <code>zhz738.github.io</code>。等解析生效，GitHub 会自动签 HTTPS 证书。</p>
+  <p>中间有个小插曲：旧的 A 记录有缓存，GitHub 的 DNS 检查一开始报失败，换成 CNAME 后等缓存过期就通过了。经验是改解析别急着反复改，等一会儿再看。</p>
+  <p>静态托管的好处是零维护、不要钱；局限是只能放静态页面。等我有自己的 Linux 服务器，想把主页和博客都迁过去，用 Docker 跑，顺便学运维。</p>
+  <p><a href="../index.html">← 回主页</a></p>
+</div>
+</body>
+</html>

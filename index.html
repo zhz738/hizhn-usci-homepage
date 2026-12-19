@@ -4,50 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>你好，我是 hizmu</title>
+<meta name="description" content="hizmu 的个人小站：学习 Linux 与自托管的笔记、折腾免费服务器的记录。">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0f1115;
-    color: #e8eaf0;
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    padding: 24px;
-  }
-  .card {
-    max-width: 560px;
-    width: 100%;
-    background: #171a21;
-    border: 1px solid #262b36;
-    border-radius: 16px;
-    padding: 48px 40px;
-    text-align: center;
-    box-shadow: 0 12px 40px rgba(0,0,0,.45);
-  }
+  body { background: #0f1115; color: #e8eaf0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.8; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { text-align: center; padding: 40px 0 8px; }
   .pig { font-size: 56px; }
-  h1 { font-size: 30px; margin: 18px 0 12px; font-weight: 700; }
-  p { color: #9aa3b2; line-height: 1.8; font-size: 15px; }
-  .tag {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 6px 14px;
-    border: 1px solid #2e3542;
-    border-radius: 999px;
-    color: #c6cdd9;
-    font-size: 13px;
-  }
-  footer { margin-top: 28px; color: #5b6372; font-size: 12px; }
+  h1 { font-size: 32px; margin: 14px 0 8px; }
+  .sub { color: #9aa3b2; font-size: 15px; }
+  nav { text-align: center; margin: 24px 0 8px; }
+  nav a { color: #c6cdd9; text-decoration: none; margin: 0 12px; font-size: 15px; }
+  nav a:hover { color: #fff; }
+  section { background: #171a21; border: 1px solid #262b36; border-radius: 16px; padding: 28px 32px; margin-top: 24px; }
+  h2 { font-size: 20px; margin-bottom: 12px; }
+  p { color: #c6cdd9; font-size: 15px; margin-bottom: 10px; }
+  ul { list-style: none; }
+  li { padding: 10px 0; border-bottom: 1px solid #222834; }
+  li:last-child { border-bottom: none; }
+  li a { color: #e8eaf0; text-decoration: none; font-weight: 600; }
+  li a:hover { text-decoration: underline; }
+  .date { color: #5b6372; font-size: 13px; margin-left: 8px; }
+  .desc { color: #9aa3b2; font-size: 14px; }
+  .tag { display: inline-block; padding: 4px 12px; border: 1px solid #2e3542; border-radius: 999px; color: #c6cdd9; font-size: 13px; margin: 4px 4px 0 0; }
+  footer { text-align: center; margin-top: 36px; color: #5b6372; font-size: 12px; }
+  footer a { color: #5b6372; }
 </style>
 </head>
 <body>
-  <main class="card">
+<div class="wrap">
+  <header>
     <div class="pig">🐷</div>
     <h1>你好，我是 hizmu</h1>
-    <p>欢迎来到我的小站。<br>这里是我在美国小主机上的个人主页，先占个坑，慢慢折腾。</p>
-    <span class="tag">Siyiyun · 美国公益主机</span>
-    <footer>hizmu's homepage</footer>
-  </main>
+    <p class="sub">一个正在学 Linux 和自托管的人。这里记录我折腾服务器的过程。</p>
+    <nav>
+      <a href="#about">关于</a>
+      <a href="#blog">笔记</a>
+      <a href="#projects">在折腾的</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>关于我</h2>
+    <p>我是 hizmu，目前住在日本。白天在备考，业余时间喜欢折腾各种免费的云服务器和自托管服务：从虚拟主机、静态站点托管，到容器和沙盒环境，一点点把自己的小站和服务搭起来。</p>
+    <p>这个站就是我的实验场：域名、DNS、HTTPS、搜索引擎收录，都是我自己一步步配的。接下来想把站点迁到一台自己管理的 Linux 服务器上，学着用 Nginx / Caddy 和 Docker 把服务跑起来，并把过程都记在这里。</p>
+    <span class="tag">Linux</span><span class="tag">自托管</span><span class="tag">DNS</span><span class="tag">GitHub Pages</span><span class="tag">Docker 学习中</span>
+  </section>
+
+  <section id="blog">
+    <h2>折腾笔记</h2>
+    <ul>
+      <li>
+        <a href="posts/free-domain-dns.html">免费域名和 DNS：我踩过的坑</a><span class="date">2026-12-19</span>
+        <div class="desc">子域名和独立域名的区别、公共后缀列表（PSL）、为什么根记录用了 CNAME 就加不了 TXT。</div>
+      </li>
+      <li>
+        <a href="posts/github-pages-homepage.html">用 GitHub Pages 挂个人主页</a><span class="date">2026-12-18</span>
+        <div class="desc">从建仓库、CNAME 文件到自定义域名和 HTTPS 证书，完整记录一次。</div>
+      </li>
+      <li>
+        <a href="posts/free-servers.html">没有信用卡，能白嫖到什么样的服务器？</a><span class="date">2026-12-16</span>
+        <div class="desc">虚拟主机、容器、沙盒、排队等免费机——我这一年试过的免费方案盘点。</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>在折腾的</h2>
+    <ul>
+      <li><a href="https://github.com/zhz738">我的 GitHub</a><div class="desc">主页源码和小实验都放在这里。</div></li>
+      <li><strong>个人主页自托管</strong><div class="desc">计划把本站迁到自己管理的 Linux 服务器，用 Docker 跑 Web 服务和一个小博客。</div></li>
+      <li><strong>状态页</strong><div class="desc">想给自己几台小机器做一个统一的状态面板，正在学。</div></li>
+    </ul>
+  </section>
+
+  <footer>hizmu's homepage · <a href="https://github.com/zhz738">GitHub</a></footer>
+</div>
 </body>
 </html>
